@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next-Gen Auth | Sign In & Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated Aurora Background -->
+  <div class="aurora-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Main Animated Glowing Card -->
+  <div class="card-wrapper" id="cardWrapper">
+    <div class="glow-border"></div>
+
+    <div class="glass-card" id="glassCard">
+      
+      <!-- Top Animated Sliding Switcher -->
+      <div class="mode-switcher" id="modeSwitcher">
+        <div class="switch-slider" id="switchSlider"></div>
+        <button type="button" class="switch-btn active" id="btnShowLogin">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+        <button type="button" class="switch-btn" id="btnShowRegister">
+          <i class="fa-solid fa-user-plus"></i> Register
+        </button>
+      </div>
+
+      <!-- ===================== 1. LOGIN VIEW ===================== -->
+      <div class="view-panel active" id="loginView">
+        <div class="header-text">
+          <span class="badge-glow">SECURE ACCESS</span>
+          <h1>Welcome Back</h1>
+          <p>Sign in to continue to your workspace</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="input-box">
+            <i class="fa-regular fa-envelope icon-left"></i>
+            <input type="email" id="loginEmail" placeholder=" " required />
+            <label for="loginEmail">Email Address</label>
+          </div>
+
+          <div class="input-box">
+            <i class="fa-solid fa-lock icon-left"></i>
+            <input type="password" id="loginPassword" placeholder=" " required />
+            <label for="loginPassword">Password</label>
+            <i class="fa-regular fa-eye icon-right toggle-eye" data-target="loginPassword"></i>
+          </div>
+
+          <div class="action-row">
+            <label class="custom-check">
+              <input type="checkbox" id="rememberMe" />
+              <span>Remember me</span>
+            </label>
+            <a href="javascript:void(0)" class="glow-link" id="openForgot">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="neon-btn">
+            <span>Sign In Now</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="social-divider"><span>or continue with</span></div>
+
+        <div class="social-grid">
+          <button type="button" class="social-pill"><i class="fa-brands fa-google"></i> Google</button>
+          <button type="button" class="social-pill"><i class="fa-brands fa-github"></i> GitHub</button>
+        </div>
+
+        <!-- Direct Registration Switch -->
+        <div class="bottom-cta">
+          <span>New here?</span>
+          <button type="button" class="inline-switch-btn" id="linkToRegister">
+            Create an Account <i class="fa-solid fa-sparkles"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== 2. REGISTRATION VIEW ===================== -->
+      <div class="view-panel" id="registerView">
+        <div class="header-text">
+          <span class="badge-glow">JOIN THE PLATFORM</span>
+          <h1>Create Account</h1>
+          <p>Set up your profile in less than 30 seconds</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="input-box">
+            <i class="fa-regular fa-user icon-left"></i>
+            <input type="text" id="regName" placeholder=" " required />
+            <label for="regName">Full Name</label>
+          </div>
+
+          <div class="input-box">
+            <i class="fa-regular fa-envelope icon-left"></i>
+            <input type="email" id="regEmail" placeholder=" " required />
+            <label for="regEmail">Work or Personal Email</label>
+          </div>
+
+          <div class="input-box">
+            <i class="fa-solid fa-mobile-screen icon-left"></i>
+            <input type="tel" id="regPhone" placeholder=" " required />
+            <label for="regPhone">Mobile Number</label>
+          </div>
+
+          <div class="input-box">
+            <i class="fa-solid fa-shield-halved icon-left"></i>
+            <input type="password" id="regPassword" placeholder=" " required />
+            <label for="regPassword">Create Password</label>
+            <i class="fa-regular fa-eye icon-right toggle-eye" data-target="regPassword"></i>
+          </div>
+
+          <div class="strength-container">
+            <div class="strength-bar" id="strengthBar"></div>
+          </div>
+          <small class="strength-msg" id="strengthMsg"></small>
+
+          <button type="submit" class="neon-btn">
+            <span>Create Account</span>
+            <i class="fa-solid fa-rocket"></i>
+          </button>
+        </form>
+
+        <div class="bottom-cta">
+          <span>Already have an account?</span>
+          <button type="button" class="inline-switch-btn" id="linkToLogin">
+            Sign In Instead <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================== 3. FORGOT PASSWORD VIEW ===================== -->
+      <div class="view-panel" id="forgotView">
+        <div class="header-text">
+          <span class="badge-glow">ACCOUNT RECOVERY</span>
+          <h1>Reset Password</h1>
+          <p>Enter your registered email to get a reset link or create a new account</p>
+        </div>
+
+        <form id="forgotForm" novalidate>
+          <div class="input-box">
+            <i class="fa-regular fa-envelope icon-left"></i>
+            <input type="email" id="forgotEmail" placeholder=" " required />
+            <label for="forgotEmail">Registered Email Address</label>
+          </div>
+
+          <button type="submit" class="neon-btn">
+            <span>Send Reset Link</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+
+        <div class="dual-recovery-links">
+          <button type="button" class="inline-switch-btn" id="backToLogin">
+            <i class="fa-solid fa-arrow-left"></i> Back to Sign In
+          </button>
+          <span class="dot-sep">•</span>
+          <button type="button" class="inline-switch-btn accent" id="forgotToRegister">
+            New Registration <i class="fa-solid fa-user-plus"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Animated Notification Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Built-in Working JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modeSwitcher = document.getElementById('modeSwitcher');
+      const btnShowLogin = document.getElementById('btnShowLogin');
+      const btnShowRegister = document.getElementById('btnShowRegister');
+
+      const loginView = document.getElementById('loginView');
+      const registerView = document.getElementById('registerView');
+      const forgotView = document.getElementById('forgotView');
+
+      function switchView(target) {
+        loginView.classList.remove('active');
+        registerView.classList.remove('active');
+        forgotView.classList.remove('active');
+
+        if (target === 'login') {
+          loginView.classList.add('active');
+          modeSwitcher.classList.remove('register-mode');
+          btnShowLogin.classList.add('active');
+          btnShowRegister.classList.remove('active');
+        } else if (target === 'register') {
+          registerView.classList.add('active');
+          modeSwitcher.classList.add('register-mode');
+          btnShowRegister.classList.add('active');
+          btnShowLogin.classList.remove('active');
+        } else if (target === 'forgot') {
+          forgotView.classList.add('active');
+          btnShowLogin.classList.remove('active');
+          btnShowRegister.classList.remove('active');
+        }
+      }
+
+      // All Switch Click Events
+      btnShowLogin.addEventListener('click', () => switchView('login'));
+      btnShowRegister.addEventListener('click', () => switchView('register'));
+      document.getElementById('linkToRegister').addEventListener('click', () => switchView('register'));
+      document.getElementById('linkToLogin').addEventListener('click', () => switchView('login'));
+      document.getElementById('openForgot').addEventListener('click', (e) => {
+        e.preventDefault();
+        switchView('forgot');
+      });
+      document.getElementById('backToLogin').addEventListener('click', () => switchView('login'));
+      document.getElementById('forgotToRegister').addEventListener('click', () => switchView('register'));
+
+      // Show / Hide Password Eye Toggle
+      document.querySelectorAll('.toggle-eye').forEach((eye) => {
+        eye.addEventListener('click', () => {
+          const input = document.getElementById(eye.getAttribute('data-target'));
+          if (input.type === 'password') {
+            input.type = 'text';
+            eye.classList.replace('fa-eye', 'fa-eye-slash');
+          } else {
+            input.type = 'password';
+            eye.classList.replace('fa-eye-slash', 'fa-eye');
+          }
+        });
+      });
+
+      // Live Password Strength Meter
+      const regPassword = document.getElementById('regPassword');
+      const strengthBar = document.getElementById('strengthBar');
+      const strengthMsg = document.getElementById('strengthMsg');
+
+      regPassword.addEventListener('input', () => {
+        const val = regPassword.value;
+        let score = 0;
+        if (val.length >= 6) score++;
+        if (/[A-Z]/.test(val)) score++;
+        if (/[0-9]/.test(val)) score++;
+        if (/[^A-Za-z0-9]/.test(val)) score++;
+
+        if (!val) {
+          strengthBar.style.width = '0%';
+          strengthMsg.textContent = '';
+        } else if (score <= 1) {
+          strengthBar.style.width = '30%';
+          strengthBar.style.background = '#ef4444';
+          strengthMsg.textContent = 'Weak password';
+        } else if (score <= 3) {
+          strengthBar.style.width = '68%';
+          strengthBar.style.background = '#f59e0b';
+          strengthMsg.textContent = 'Medium strength';
+        } else {
+          strengthBar.style.width = '100%';
+          strengthBar.style.background = '#10b981';
+          strengthMsg.textContent = 'Strong & secure password';
+        }
+      });
+
+      // Toast Notification
+      function showToast(msg, isError = false) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.style.borderLeft = isError ? '4px solid #ef4444' : '4px solid #06b6d4';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3200);
+      }
+
+      // Form Submissions
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const pass = document.getElementById('loginPassword').value;
+        if (!email.includes('@') || !pass) {
+          showToast('Please enter valid login credentials.', true);
+          return;
+        }
+        showToast('Login successful! Welcome back.');
+      });
+
+      document.getElementById('registerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const pass = regPassword.value;
+        if (!name || !email.includes('@') || pass.length < 6) {
+          showToast('Please complete all fields (min 6-char password).', true);
+          return;
+        }
+        showToast(`Account created for ${name}! Switching to Sign In...`);
+        setTimeout(() => switchView('login'), 1200);
+      });
+
+      document.getElementById('forgotForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('forgotEmail').value.trim();
+        if (!email.includes('@')) {
+          showToast('Please enter a valid registered email.', true);
+          return;
+        }
+        showToast('Password reset link sent to your email!');
+      });
+    });
+  </script>
+</body>
+</html>
